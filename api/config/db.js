@@ -1,20 +1,18 @@
-require("dotenv").config({ quiet: true });
 const mongoose = require("mongoose");
+const { config } = require("./config");
+const { logger } = require("./logger");
 
 async function connectDB() {
-  const uri = process.env.MONGO_URI;
-  if (!uri) throw new Error("Falta MONGO_URI en .env");
-
-  await mongoose.connect(uri, {
-    dbName: process.env.MONGO_DB_NAME,
+  await mongoose.connect(config.mongoUri, {
+    dbName: config.mongoDbName,
     maxPoolSize: 10,
     serverSelectionTimeoutMS: 10000,
   });
-  console.log("MongoDB conectado");
+  logger.info("MongoDB conectado");
 }
 
 mongoose.connection.on("error", (err) => {
-  console.error("Error de conexion:", err);
+  logger.error({ err: err.message }, "error de conexion con MongoDB");
 });
 
 const disconnectDB = () => mongoose.disconnect();

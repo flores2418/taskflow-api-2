@@ -1,16 +1,19 @@
+const { config, validarConfig } = require("./config/config");
+
+validarConfig();
+
 const app = require("./app");
 const { connectDB } = require("./config/db");
-
-const PORT = process.env.PORT || 3000;
+const { logger } = require("./config/logger");
 
 async function start() {
   try {
     await connectDB();
-    app.listen(PORT, () => {
-      console.log(`Servidor en http://localhost:${PORT}`);
+    app.listen(config.port, () => {
+      logger.info({ port: config.port }, "servidor iniciado");
     });
   } catch (err) {
-    console.error("No se pudo iniciar el servidor:", err.message);
+    logger.error({ err: err.message }, "no se pudo iniciar el servidor");
     process.exit(1);
   }
 }
