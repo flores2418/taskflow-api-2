@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const { config } = require("./config");
+const { logger } = require("./logger");
 
 async function connectDB() {
   await mongoose.connect(config.mongoUri, {
@@ -7,11 +8,11 @@ async function connectDB() {
     maxPoolSize: 10,
     serverSelectionTimeoutMS: 10000,
   });
-  console.log("MongoDB conectado");
+  logger.info("MongoDB conectado");
 }
 
 mongoose.connection.on("error", (err) => {
-  console.error("Error de conexion:", err.message);
+  logger.error({ err: err.message }, "error de conexion con MongoDB");
 });
 
 const disconnectDB = () => mongoose.disconnect();

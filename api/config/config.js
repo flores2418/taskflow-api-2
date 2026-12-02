@@ -18,6 +18,7 @@ const config = {
   mongoUri: process.env.MONGO_URI,
   mongoDbName: process.env.MONGO_DB_NAME,
   corsOrigins: origenes,
+  logLevel: process.env.LOG_LEVEL ?? "info",
 };
 
 module.exports = { config, validarConfig };

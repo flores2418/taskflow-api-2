@@ -27,4 +27,11 @@ describe("TaskFlow API", () => {
 
     expect(respuesta.status).toBe(400);
   });
+
+  test("GET /health responde 503 cuando no hay base de datos", async () => {
+    const respuesta = await request(app).get("/health");
+
+    expect(respuesta.status).toBe(503);
+    expect(respuesta.body.status).toBe("error");
+  });
 });

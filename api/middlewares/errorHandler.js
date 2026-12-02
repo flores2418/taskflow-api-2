@@ -31,7 +31,7 @@ const errorHandler = (err, req, res, next) => {
   }
 
   if (status === 500) {
-    console.error(err);
+    req.log.error({ err: err.message }, "error inesperado");
     message = "Error interno del servidor";
   }
 
