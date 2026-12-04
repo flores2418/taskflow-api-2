@@ -86,7 +86,7 @@ export default function App() {
 
   return (
     <main>
-      <h1>TaskFlow</h1>
+      <h1>TaskFlow - mis tareas</h1>
 
       {error && <p className="error">{error}</p>}
 
